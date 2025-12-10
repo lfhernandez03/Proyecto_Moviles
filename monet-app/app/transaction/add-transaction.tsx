@@ -162,8 +162,10 @@ export default function AddTransactionScreen() {
                       style={[
                         styles.categoryButton,
                         { backgroundColor: category.color },
-                        selectedCategory === category.name &&
-                          styles.categoryButtonSelected,
+                        selectedCategory === category.name && {
+                          borderWidth: 3,
+                          borderColor: colors.text,
+                        },
                       ]}
                       onPress={() => handleCategorySelect(category.name)}
                       disabled={loading}
@@ -342,10 +344,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 2,
     borderColor: "transparent",
-  },
-  categoryButtonSelected: {
-    borderColor: "#1F2937",
-    borderWidth: 2,
   },
   categoryEmoji: {
     fontSize: 18,
