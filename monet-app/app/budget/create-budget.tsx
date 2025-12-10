@@ -68,7 +68,7 @@ export default function CreateBudgetScreen() {
           {/* Content */}
           <View style={styles.content}>
             {/* Info Card */}
-            <View style={styles.infoCard}>
+            <View style={[styles.infoCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               <Ionicons name="information-circle" size={24} color="#3B82F6" />
               <View style={styles.infoTextContainer}>
                 <Text style={styles.infoTitle}>¿Qué es un presupuesto?</Text>
@@ -273,11 +273,11 @@ const styles = StyleSheet.create({
   },
   infoCard: {
     flexDirection: "row",
-    backgroundColor: "#DBEAFE",
     padding: 16,
     borderRadius: 12,
     marginBottom: 20,
     gap: 12,
+    borderWidth: 1,
   },
   infoTextContainer: {
     flex: 1,

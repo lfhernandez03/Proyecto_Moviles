@@ -51,7 +51,7 @@ export default function ReportsScreen() {
         }
       >
         {/* Period Selector */}
-        <View style={styles.periodSelector}>
+        <View style={[styles.periodSelector, { backgroundColor: colors.surface }]}>
           <TouchableOpacity
             style={[
               styles.periodButton,
