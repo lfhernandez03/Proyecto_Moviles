@@ -17,7 +17,7 @@ export default function TabLayout() {
           backgroundColor: colors.surface,
           borderTopWidth: 1,
           borderTopColor: colors.border,
-          height: 70,
+          height: 60,
           paddingBottom: 8,
           paddingTop: 8,
         },
@@ -25,11 +25,7 @@ export default function TabLayout() {
           justifyContent: 'center',
           alignItems: 'center',
         },
-        tabBarLabelStyle: {
-          fontSize: 11,
-          marginTop: 4,
-          fontWeight: '500',
-        },
+        tabBarShowLabel: false,
         tabBarIconStyle: {
           marginTop: 0,
         },
