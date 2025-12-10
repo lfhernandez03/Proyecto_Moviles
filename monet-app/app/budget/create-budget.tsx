@@ -13,8 +13,10 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { ThemedView } from "@/components/themed-view";
 import { useCreateBudgetViewModel } from "@/src/viewmodels/tabs/budget/useCreateBudgetViewModel";
+import { useTheme } from "@/src/context/ThemeContext";
 
 export default function CreateBudgetScreen() {
+  const { colors } = useTheme();
   const {
     amount,
     description,
@@ -37,17 +39,17 @@ export default function CreateBudgetScreen() {
         style={styles.keyboardView}
       >
         {/* Header */}
-        <View style={styles.header}>
+        <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
           <TouchableOpacity
             onPress={handleClose}
             style={styles.closeButton}
             disabled={loading}
           >
-            <Ionicons name="close" size={28} color="#1F2937" />
+            <Ionicons name="close" size={28} color={colors.text} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>Crear Presupuesto</Text>
+          <Text style={[styles.headerTitle, { color: colors.text }]}>Crear Presupuesto</Text>
           <TouchableOpacity
-            style={[styles.saveButton, loading && styles.saveButtonDisabled]}
+            style={[styles.saveButton, { backgroundColor: colors.primary }, loading && styles.saveButtonDisabled]}
             onPress={handleSave}
             disabled={loading}
           >
@@ -79,17 +81,17 @@ export default function CreateBudgetScreen() {
 
             {/* Categoría */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>
                 Categoría <Text style={styles.required}>*</Text>
               </Text>
-              <Text style={styles.sectionSubtitle}>
+              <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>
                 Selecciona la categoría para este presupuesto
               </Text>
 
               {loadingCategories ? (
                 <View style={styles.loadingCategories}>
                   <ActivityIndicator size="small" color="#10B981" />
-                  <Text style={styles.loadingText}>Cargando categorías...</Text>
+                  <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Cargando categorías...</Text>
                 </View>
               ) : (
                 <>
@@ -137,41 +139,41 @@ export default function CreateBudgetScreen() {
 
             {/* Monto */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>
                 Monto Mensual <Text style={styles.required}>*</Text>
               </Text>
-              <Text style={styles.sectionSubtitle}>
+              <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>
                 ¿Cuánto planeas gastar este mes?
               </Text>
-              <View style={styles.amountContainer}>
-                <Text style={styles.amountSymbol}>$</Text>
+              <View style={[styles.amountContainer, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                <Text style={[styles.amountSymbol, { color: colors.text }]}>$</Text>
                 <TextInput
-                  style={styles.amountInput}
+                  style={[styles.amountInput, { color: colors.text }]}
                   value={amount}
                   onChangeText={handleAmountChange}
                   keyboardType="decimal-pad"
                   placeholder="0"
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor={colors.textTertiary}
                   editable={!loading}
                 />
-                <Text style={styles.currencyLabel}>COP</Text>
+                <Text style={[styles.currencyLabel, { color: colors.textSecondary }]}>COP</Text>
               </View>
             </View>
 
             {/* Descripción */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>
                 Descripción <Text style={styles.required}>*</Text>
               </Text>
-              <Text style={styles.sectionSubtitle}>
+              <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>
                 Agrega una nota sobre este presupuesto
               </Text>
               <TextInput
-                style={styles.descriptionInput}
+                style={[styles.descriptionInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]}
                 value={description}
                 onChangeText={setDescription}
                 placeholder="Ej: Presupuesto mensual para comidas y restaurantes"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textTertiary}
                 multiline
                 numberOfLines={4}
                 textAlignVertical="top"
@@ -181,8 +183,8 @@ export default function CreateBudgetScreen() {
 
             {/* Preview Card */}
             {selectedCategory && amount && (
-              <View style={styles.previewCard}>
-                <Text style={styles.previewTitle}>Vista Previa</Text>
+              <View style={[styles.previewCard, { backgroundColor: colors.surface }]}>
+                <Text style={[styles.previewTitle, { color: colors.textSecondary }]}>Vista Previa</Text>
                 <View style={styles.previewContent}>
                   <View style={styles.previewHeader}>
                     <View style={styles.previewTitleContainer}>
@@ -196,7 +198,7 @@ export default function CreateBudgetScreen() {
                           },
                         ]}
                       ></View>
-                      <Text style={styles.previewCategoryName}>
+                      <Text style={[styles.previewCategoryName, { color: colors.text }]}>
                         {
                           categories.find((c) => c.name === selectedCategory)
                             ?.displayName
@@ -204,13 +206,13 @@ export default function CreateBudgetScreen() {
                       </Text>
                     </View>
                   </View>
-                  <Text style={styles.previewAmount}>
+                  <Text style={[styles.previewAmount, { color: colors.text }]}>
                     ${parseFloat(amount || '0').toLocaleString('es-MX')}
                   </Text>
                   <View style={styles.previewProgressBar}>
                     <View style={styles.previewProgress} />
                   </View>
-                  <Text style={styles.previewDescription}>
+                  <Text style={[styles.previewDescription, { color: colors.textSecondary }]}>
                     {description || "Sin descripción"}
                   </Text>
                 </View>
@@ -226,7 +228,6 @@ export default function CreateBudgetScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
   },
   keyboardView: {
     flex: 1,
@@ -241,7 +242,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: "#fff",
+    borderBottomWidth: 1,
   },
   closeButton: {
     padding: 4,
@@ -298,7 +299,6 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#1F2937",
     marginBottom: 4,
   },
   required: {
@@ -306,7 +306,6 @@ const styles = StyleSheet.create({
   },
   sectionSubtitle: {
     fontSize: 14,
-    color: "#6B7280",
     marginBottom: 12,
   },
   loadingCategories: {
@@ -318,7 +317,6 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     fontSize: 14,
-    color: "#6B7280",
   },
   categoriesContainer: {
     justifyContent: "center",
@@ -382,42 +380,33 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 16,
-    backgroundColor: "#fff",
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
   },
   amountSymbol: {
     fontSize: 40,
     fontWeight: "bold",
-    color: "#1F2937",
     marginRight: 8,
   },
   amountInput: {
     fontSize: 40,
     fontWeight: "bold",
-    color: "#1F2937",
     minWidth: 100,
     textAlign: "left",
   },
   currencyLabel: {
     fontSize: 20,
     fontWeight: "600",
-    color: "#6B7280",
     marginLeft: 8,
   },
   descriptionInput: {
-    backgroundColor: "#fff",
     borderWidth: 1,
-    borderColor: "#E5E7EB",
     borderRadius: 12,
     padding: 16,
     fontSize: 16,
-    color: "#1F2937",
     minHeight: 120,
   },
   previewCard: {
-    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     borderWidth: 2,
@@ -427,7 +416,6 @@ const styles = StyleSheet.create({
   previewTitle: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#6B7280",
     marginBottom: 12,
   },
   previewContent: {
@@ -457,12 +445,10 @@ const styles = StyleSheet.create({
   previewCategoryName: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#1F2937",
   },
   previewAmount: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#1F2937",
     marginBottom: 12,
   },
   previewProgressBar: {
@@ -480,7 +466,6 @@ const styles = StyleSheet.create({
   },
   previewDescription: {
     fontSize: 13,
-    color: "#6B7280",
     lineHeight: 18,
   },
 });

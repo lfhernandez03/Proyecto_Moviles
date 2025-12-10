@@ -2,6 +2,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@/src/context/ThemeContext';
 
 interface PageHeaderProps {
   title: string;
@@ -14,16 +15,18 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({ title, subtitle, rightAction, style }: PageHeaderProps) {
+  const { colors } = useTheme();
+  
   return (
-    <View style={[styles.header, style]}>
+    <View style={[styles.header, { backgroundColor: colors.surface }, style]}>
       <View style={styles.headerContent}>
-        <Text style={styles.headerTitle}>{title}</Text>
-        {subtitle && <Text style={styles.headerSubtitle}>{subtitle}</Text>}
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{title}</Text>
+        {subtitle && <Text style={[styles.headerSubtitle, { color: colors.textSecondary }]}>{subtitle}</Text>}
       </View>
       {rightAction && (
         <TouchableOpacity style={styles.actionButton} onPress={rightAction.onPress}>
           {rightAction.icon && (
-            <Ionicons name={rightAction.icon} size={24} color="#6B7280" />
+            <Ionicons name={rightAction.icon} size={24} color={colors.textSecondary} />
           )}
         </TouchableOpacity>
       )}
@@ -39,7 +42,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: '#fff',
   },
   headerContent: {
     flex: 1,
@@ -47,12 +49,10 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1F2937',
     marginBottom: 4,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: '#6B7280',
   },
   actionButton: {
     padding: 8,

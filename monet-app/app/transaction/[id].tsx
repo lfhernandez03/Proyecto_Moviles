@@ -19,8 +19,10 @@ import { AuthService } from '@/src/services/auth/AuthService';
 import { Transaction } from '@/src/models/Transaction';
 import { formatCurrency } from '@/src/utils/currency';
 import { NotificationHelper } from '@/src/utils/notificationHelper';
+import { useTheme } from '@/src/context/ThemeContext';
 
 export default function TransactionDetailScreen() {
+  const { colors } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [transaction, setTransaction] = useState<Transaction | null>(null);
   const [categoryName, setCategoryName] = useState<string>('');
@@ -166,8 +168,8 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
     return (
       <ThemedView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#10B981" />
-          <Text style={styles.loadingText}>Cargando detalles...</Text>
+          <ActivityIndicator size="large" color={colors.primary} />
+          <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Cargando detalles...</Text>
         </View>
       </ThemedView>
     );
@@ -177,10 +179,10 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
     return (
       <ThemedView style={styles.container}>
         <View style={styles.errorContainer}>
-          <Ionicons name="alert-circle-outline" size={64} color="#EF4444" />
-          <Text style={styles.errorText}>Transacción no encontrada</Text>
+          <Ionicons name="alert-circle-outline" size={64} color={colors.error} />
+          <Text style={[styles.errorText, { color: colors.text }]}>Transacción no encontrada</Text>
           <TouchableOpacity
-            style={styles.backButton}
+            style={[styles.backButton, { backgroundColor: colors.primary }]}
             onPress={() => router.back()}
           >
             <Text style={styles.backButtonText}>Volver</Text>
@@ -193,19 +195,19 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <TouchableOpacity
           onPress={() => router.back()}
           style={styles.headerButton}
         >
-          <Ionicons name="close" size={28} color="#1F2937" />
+          <Ionicons name="close" size={28} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Detalle</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>Detalle</Text>
         <TouchableOpacity
           onPress={handleShare}
           style={styles.headerButton}
         >
-          <Ionicons name="share-outline" size={24} color="#1F2937" />
+          <Ionicons name="share-outline" size={24} color={colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -217,7 +219,7 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
               styles.iconContainer,
               {
                 backgroundColor:
-                  transaction.type === 'income' ? '#D1FAE5' : '#FEE2E2',
+                  transaction.type === 'income' ? colors.successLight : colors.errorLight,
               },
             ]}
           >
@@ -228,7 +230,7 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
               styles.typeBadge,
               {
                 backgroundColor:
-                  transaction.type === 'income' ? '#10B981' : '#EF4444',
+                  transaction.type === 'income' ? colors.success : colors.error,
               },
             ]}
           >
@@ -244,7 +246,7 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
             style={[
               styles.amount,
               {
-                color: transaction.type === 'income' ? '#10B981' : '#EF4444',
+                color: transaction.type === 'income' ? colors.success : colors.error,
               },
             ]}
           >
@@ -254,36 +256,36 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
         </View>
 
         {/* Detalles */}
-        <View style={styles.detailsCard}>
+        <View style={[styles.detailsCard, { backgroundColor: colors.surface }]}>
           <View style={styles.detailRow}>
             <View style={styles.detailIconContainer}>
-              <Ionicons name="document-text-outline" size={20} color="#6B7280" />
+              <Ionicons name="document-text-outline" size={20} color={colors.textSecondary} />
             </View>
             <View style={styles.detailContent}>
-              <Text style={styles.detailLabel}>Descripción</Text>
-              <Text style={styles.detailValue}>{transaction.description}</Text>
+              <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Descripción</Text>
+              <Text style={[styles.detailValue, { color: colors.text }]}>{transaction.description}</Text>
             </View>
           </View>
 
           {transaction.type === 'expense' && (
             <View style={styles.detailRow}>
               <View style={styles.detailIconContainer}>
-                <Ionicons name="pricetag-outline" size={20} color="#6B7280" />
+                <Ionicons name="pricetag-outline" size={20} color={colors.textSecondary} />
               </View>
               <View style={styles.detailContent}>
-                <Text style={styles.detailLabel}>Categoría</Text>
-                <Text style={styles.detailValue}>{categoryName}</Text>
+                <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Categoría</Text>
+                <Text style={[styles.detailValue, { color: colors.text }]}>{categoryName}</Text>
               </View>
             </View>
           )}
 
           <View style={styles.detailRow}>
             <View style={styles.detailIconContainer}>
-              <Ionicons name="calendar-outline" size={20} color="#6B7280" />
+              <Ionicons name="calendar-outline" size={20} color={colors.textSecondary} />
             </View>
             <View style={styles.detailContent}>
-              <Text style={styles.detailLabel}>Fecha</Text>
-              <Text style={styles.detailValue}>
+              <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Fecha</Text>
+              <Text style={[styles.detailValue, { color: colors.text }]}>
                 {formatDate(transaction.date)}
               </Text>
             </View>
@@ -291,11 +293,11 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
 
           <View style={styles.detailRow}>
             <View style={styles.detailIconContainer}>
-              <Ionicons name="time-outline" size={20} color="#6B7280" />
+              <Ionicons name="time-outline" size={20} color={colors.textSecondary} />
             </View>
             <View style={styles.detailContent}>
-              <Text style={styles.detailLabel}>Hora</Text>
-              <Text style={styles.detailValue}>
+              <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Hora</Text>
+              <Text style={[styles.detailValue, { color: colors.text }]}>
                 {formatTime(transaction.date)}
               </Text>
             </View>
@@ -358,7 +360,6 @@ Fecha: ${new Date(transaction.date).toLocaleDateString('es-ES', {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
   },
   loadingContainer: {
     flex: 1,
@@ -402,7 +403,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: '#fff',
+    borderBottomWidth: 1,
   },
   headerButton: {
     padding: 4,
@@ -449,7 +450,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   detailsCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 16,
@@ -469,7 +469,6 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 8,
-    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -489,7 +488,6 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize',
   },
   statsCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 16,

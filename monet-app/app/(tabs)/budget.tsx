@@ -15,8 +15,10 @@ import { PageHeader, SearchBar, SummaryCard, BudgetCard, EmptyState } from "@/co
 import { useBudgetViewModel } from "@/src/viewmodels/tabs/budget/useBudgetViewModel";
 import { Budget } from "@/src/models/Budget";
 import { formatCurrency } from "@/src/utils/currency";
+import { useTheme } from "@/src/context/ThemeContext";
 
 export default function BudgetView() {
+  const { colors } = useTheme();
   const {
     filteredBudgets,
     searchQuery,
@@ -65,18 +67,18 @@ export default function BudgetView() {
 
         {/* Crear nueva categoría */}
         <TouchableOpacity
-          style={styles.createButton}
+          style={[styles.createButton, { backgroundColor: colors.surface, borderColor: colors.primary }]}
           onPress={navigateToCreateBudget}
         >
-          <Text style={styles.createButtonText}>Crear nueva categoría</Text>
+          <Text style={[styles.createButtonText, { color: colors.text }]}>Crear nueva categoría</Text>
           <View style={styles.createIcon}>
-            <Ionicons name="add-circle" size={28} color="#10B981" />
+            <Ionicons name="add-circle" size={28} color={colors.primary} />
           </View>
         </TouchableOpacity>
 
         {/* Categorías Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Categorías</Text>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Categorías</Text>
 
           {/* Search Bar */}
           <SearchBar
@@ -128,7 +130,6 @@ export default function BudgetView() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
   },
   scrollView: {
     flex: 1,
@@ -234,20 +235,17 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginTop: 20,
     marginBottom: 24,
     padding: 16,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: "#10B981",
     borderStyle: "dashed",
   },
   createButtonText: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#1F2937",
   },
   createIcon: {
     marginLeft: 8,
@@ -258,7 +256,6 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#1F2937",
     marginBottom: 16,
   },
   searchContainer: {

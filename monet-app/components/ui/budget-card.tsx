@@ -3,6 +3,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { formatCurrency } from '@/src/utils/currency';
+import { useTheme } from '@/src/context/ThemeContext';
 
 interface BudgetCardProps {
   categoryName: string;
@@ -21,15 +22,16 @@ export function BudgetCard({
   period,
   onPress,
 }: BudgetCardProps) {
+  const { colors } = useTheme();
   const percentage = (spent / amount) * 100;
   const isOverBudget = spent > amount;
   const overBudgetAmount = spent - amount;
 
   const getPercentageColor = (percent: number): string => {
-    if (percent >= 100) return '#EF4444';
-    if (percent >= 80) return '#F59E0B';
-    if (percent >= 60) return '#3B82F6';
-    return '#10B981';
+    if (percent >= 100) return colors.error;
+    if (percent >= 80) return colors.warning;
+    if (percent >= 60) return colors.info;
+    return colors.success;
   };
 
   const getPeriodText = (p: string): string => {
@@ -42,22 +44,22 @@ export function BudgetCard({
   };
 
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress}>
+    <TouchableOpacity style={[styles.card, { backgroundColor: colors.surface }]} onPress={onPress}>
       <View style={styles.header}>
         <View style={styles.categoryInfo}>
           <View style={[styles.colorIndicator, { backgroundColor: color }]} />
           <View>
-            <Text style={styles.categoryName}>{categoryName}</Text>
-            <Text style={styles.period}>{getPeriodText(period)}</Text>
+            <Text style={[styles.categoryName, { color: colors.text }]}>{categoryName}</Text>
+            <Text style={[styles.period, { color: colors.textTertiary }]}>{getPeriodText(period)}</Text>
           </View>
         </View>
         <View style={styles.amountInfo}>
-          <Text style={styles.spent}>{formatCurrency(spent, false)}</Text>
-          <Text style={styles.budget}>/ {formatCurrency(amount, false)}</Text>
+          <Text style={[styles.spent, { color: colors.text }]}>{formatCurrency(spent, false)}</Text>
+          <Text style={[styles.budget, { color: colors.textTertiary }]}>/ {formatCurrency(amount, false)}</Text>
         </View>
       </View>
 
-      <View style={styles.progressBar}>
+      <View style={[styles.progressBar, { backgroundColor: colors.border }]}>
         <View
           style={[
             styles.progress,
@@ -74,9 +76,9 @@ export function BudgetCard({
           {Math.round(percentage)}% usado
         </Text>
         {isOverBudget && (
-          <View style={styles.warningBadge}>
-            <Ionicons name="warning" size={14} color="#EF4444" />
-            <Text style={styles.warningText}>
+          <View style={[styles.warningBadge, { backgroundColor: colors.errorLight }]}>
+            <Ionicons name="warning" size={14} color={colors.error} />
+            <Text style={[styles.warningText, { color: colors.error }]}>
               +{formatCurrency(overBudgetAmount, false)}
             </Text>
           </View>
@@ -88,7 +90,6 @@ export function BudgetCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -118,12 +119,10 @@ const styles = StyleSheet.create({
   categoryName: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1F2937',
     marginBottom: 2,
   },
   period: {
     fontSize: 12,
-    color: '#9CA3AF',
   },
   amountInfo: {
     alignItems: 'flex-end',
@@ -131,15 +130,12 @@ const styles = StyleSheet.create({
   spent: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#1F2937',
   },
   budget: {
     fontSize: 14,
-    color: '#9CA3AF',
   },
   progressBar: {
     height: 6,
-    backgroundColor: '#F3F4F6',
     borderRadius: 3,
     overflow: 'hidden',
     marginBottom: 8,
@@ -160,7 +156,6 @@ const styles = StyleSheet.create({
   warningBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FEE2E2',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
@@ -169,6 +164,5 @@ const styles = StyleSheet.create({
   warningText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#EF4444',
   },
 });

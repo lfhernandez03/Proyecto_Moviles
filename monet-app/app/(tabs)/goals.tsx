@@ -12,8 +12,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { ThemedView } from '@/components/themed-view';
 import { PageHeader, SearchBar, SummaryCard, GoalCard, EmptyState } from '@/components/ui';
 import { useGoalsViewModel } from '@/src/viewmodels/tabs/goals/useGoalsViewModel';
+import { useTheme } from '@/src/context/ThemeContext';
 
 export default function FinancialGoalsView() {
+  const { colors } = useTheme();
   const {
     goals,
     searchQuery,
@@ -68,12 +70,12 @@ export default function FinancialGoalsView() {
 
         {/* Create New Goal Button */}
         <TouchableOpacity
-          style={styles.createButton}
+          style={[styles.createButton, { backgroundColor: colors.surface, borderColor: colors.primary }]}
           onPress={navigateToCreateGoal}
         >
-          <Text style={styles.createButtonText}>Crear nuevo objetivo</Text>
+          <Text style={[styles.createButtonText, { color: colors.text }]}>Crear nuevo objetivo</Text>
           <View style={styles.createIcon}>
-            <Ionicons name="add-circle" size={28} color="#10B981" />
+            <Ionicons name="add-circle" size={28} color={colors.primary} />
           </View>
         </TouchableOpacity>
 
@@ -128,7 +130,6 @@ export default function FinancialGoalsView() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
   },
   scrollView: {
     flex: 1,
@@ -140,7 +141,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: '#fff',
   },
   headerTitle: {
     fontSize: 24,
@@ -153,7 +153,6 @@ const styles = StyleSheet.create({
     color: '#6B7280',
   },
   summaryCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     marginTop: 20,
     marginBottom: 16,
@@ -236,7 +235,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     marginTop: 20,
     marginBottom: 24,
@@ -247,9 +245,8 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
   },
   createButtonText: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '600',
-    color: '#10B981',
   },
   createIcon: {
     marginLeft: 8,
@@ -257,7 +254,6 @@ const styles = StyleSheet.create({
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     marginBottom: 20,
     paddingHorizontal: 16,
@@ -321,7 +317,6 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   goalCard: {
-    backgroundColor: '#fff',
     borderRadius: 12,
     padding: 20,
     marginBottom: 16,
@@ -340,7 +335,6 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,

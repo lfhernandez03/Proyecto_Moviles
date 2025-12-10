@@ -19,8 +19,10 @@ import {
 } from "@/components/ui";
 import { useTransactionsViewModel } from "@/src/viewmodels/tabs/transactions/useTransactionsViewModel";
 import { Transaction } from "@/src/models/Transaction";
+import { useTheme } from "@/src/context/ThemeContext";
 
 export default function TransactionsView() {
+  const { colors } = useTheme();
   const {
     filteredTransactions,
     selectedTab,
@@ -57,24 +59,25 @@ export default function TransactionsView() {
 
         {/* Crear nueva transacción */}
         <TouchableOpacity
-          style={styles.createButton}
+          style={[styles.createButton, { backgroundColor: colors.surface, borderColor: colors.primary }]}
           onPress={navigateToAddTransaction}
         >
-          <Text style={styles.createButtonText}>Crear nueva transacción</Text>
+          <Text style={[styles.createButtonText, { color: colors.text }]}>Crear nueva transacción</Text>
           <View style={styles.createIcon}>
-            <Ionicons name="add-circle" size={28} color="#10B981" />
+            <Ionicons name="add-circle" size={28} color={colors.primary} />
           </View>
         </TouchableOpacity>
 
         {/* Tabs */}
         <View style={styles.tabsContainer}>
           <TouchableOpacity
-            style={[styles.tab, selectedTab === "Todas" && styles.tabActive]}
+            style={[styles.tab, { backgroundColor: colors.surface, borderColor: colors.border }, selectedTab === "Todas" && { backgroundColor: colors.primary, borderColor: colors.primary }]}
             onPress={() => handleTabChange("Todas")}
           >
             <Text
               style={[
                 styles.tabText,
+                { color: colors.textSecondary },
                 selectedTab === "Todas" && styles.tabTextActive,
               ]}
             >
@@ -82,12 +85,13 @@ export default function TransactionsView() {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.tab, selectedTab === "Ingresos" && styles.tabActive]}
+            style={[styles.tab, { backgroundColor: colors.surface, borderColor: colors.border }, selectedTab === "Ingresos" && { backgroundColor: colors.primary, borderColor: colors.primary }]}
             onPress={() => handleTabChange("Ingresos")}
           >
             <Text
               style={[
                 styles.tabText,
+                { color: colors.textSecondary },
                 selectedTab === "Ingresos" && styles.tabTextActive,
               ]}
             >
@@ -95,12 +99,13 @@ export default function TransactionsView() {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.tab, selectedTab === "Gastos" && styles.tabActive]}
+            style={[styles.tab, { backgroundColor: colors.surface, borderColor: colors.border }, selectedTab === "Gastos" && { backgroundColor: colors.primary, borderColor: colors.primary }]}
             onPress={() => handleTabChange("Gastos")}
           >
             <Text
               style={[
                 styles.tabText,
+                { color: colors.textSecondary },
                 selectedTab === "Gastos" && styles.tabTextActive,
               ]}
             >
@@ -113,8 +118,8 @@ export default function TransactionsView() {
         <View style={styles.transactionsList}>
           {loading && filteredTransactions.length === 0 ? (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="large" color="#10B981" />
-              <Text style={styles.loadingText}>Cargando transacciones...</Text>
+              <ActivityIndicator size="large" color={colors.primary} />
+              <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Cargando transacciones...</Text>
             </View>
           ) : filteredTransactions.length === 0 ? (
             <EmptyState
@@ -159,7 +164,6 @@ export default function TransactionsView() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
   },
   scrollView: {
     flex: 1,
@@ -211,20 +215,17 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginTop: 20,
     marginBottom: 24,
     padding: 16,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: "#10B981",
     borderStyle: "dashed",
   },
   createButtonText: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#1F2937",
   },
   createIcon: {
     marginLeft: 8,
@@ -239,18 +240,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: "#fff",
     borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  tabActive: {
-    backgroundColor: "#10B981",
-    borderColor: "#10B981",
   },
   tabText: {
     fontSize: 14,
     fontWeight: "500",
-    color: "#6B7280",
   },
   tabTextActive: {
     color: "#fff",
@@ -266,7 +260,6 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 16,
     fontSize: 14,
-    color: "#6B7280",
   },
   emptyState: {
     alignItems: "center",

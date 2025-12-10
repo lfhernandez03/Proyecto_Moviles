@@ -15,8 +15,10 @@ import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { ThemedView } from '@/components/themed-view';
 import { useCreateGoalViewModel } from '@/src/viewmodels/tabs/goals/useCreateGoalViewModel'
+import { useTheme } from '@/src/context/ThemeContext';
 
 export default function CreateGoalScreen() {
+  const { colors } = useTheme();
   const {
     formData,
     errors,
@@ -59,11 +61,11 @@ export default function CreateGoalScreen() {
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.headerButton}>
-          <Ionicons name="arrow-back" size={24} color="#1F2937" />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Crear Objetivo</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>Crear Objetivo</Text>
         <View style={styles.headerButton} />
       </View>
 
@@ -78,13 +80,13 @@ export default function CreateGoalScreen() {
         >
           {/* Title Input */}
           <View style={styles.section}>
-            <Text style={styles.label}>
+            <Text style={[styles.label, { color: colors.text }]}>
               Título del objetivo <Text style={styles.required}>*</Text>
             </Text>
             <TextInput
-              style={[styles.input, errors.title && styles.inputError]}
+              style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }, errors.title && styles.inputError]}
               placeholder="Ej: Comprar una casa"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.textTertiary}
               value={formData.title}
               onChangeText={(text) => handleInputChange('title', text)}
               maxLength={50}
@@ -95,24 +97,25 @@ export default function CreateGoalScreen() {
                 <Text style={styles.errorText}>{errors.title}</Text>
               </View>
             )}
-            <Text style={styles.charCount}>
+            <Text style={[styles.charCount, { color: colors.textTertiary }]}>
               {formData.title.length}/50 caracteres
             </Text>
           </View>
 
           {/* Description Input */}
           <View style={styles.section}>
-            <Text style={styles.label}>
+            <Text style={[styles.label, { color: colors.text }]}>
               Descripción <Text style={styles.required}>*</Text>
             </Text>
             <TextInput
               style={[
                 styles.input,
                 styles.textArea,
+                { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface },
                 errors.description && styles.inputError,
               ]}
               placeholder="Describe tu objetivo y por qué es importante para ti"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.textTertiary}
               value={formData.description}
               onChangeText={(text) => handleInputChange('description', text)}
               multiline
@@ -125,22 +128,22 @@ export default function CreateGoalScreen() {
                 <Text style={styles.errorText}>{errors.description}</Text>
               </View>
             )}
-            <Text style={styles.charCount}>
+            <Text style={[styles.charCount, { color: colors.textTertiary }]}>
               {formData.description.length}/200 caracteres
             </Text>
           </View>
 
           {/* Target Amount Input */}
           <View style={styles.section}>
-            <Text style={styles.label}>
+            <Text style={[styles.label, { color: colors.text }]}>
               Monto objetivo <Text style={styles.required}>*</Text>
             </Text>
-            <View style={styles.amountInputContainer}>
-              <Text style={styles.currencySymbol}>$</Text>
+            <View style={[styles.amountInputContainer, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+              <Text style={[styles.currencySymbol, { color: colors.textSecondary }]}>$</Text>
               <TextInput
-                style={[styles.amountInput, errors.targetAmount && styles.inputError]}
+                style={[styles.amountInput, { color: colors.text }, errors.targetAmount && styles.inputError]}
                 placeholder="0"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textTertiary}
                 value={formData.targetAmount}
                 onChangeText={(text) => handleInputChange('targetAmount', text)}
                 keyboardType="numeric"
@@ -156,32 +159,32 @@ export default function CreateGoalScreen() {
 
           {/* Current Amount Input */}
           <View style={styles.section}>
-            <Text style={styles.label}>Monto inicial (opcional)</Text>
-            <View style={styles.amountInputContainer}>
-              <Text style={styles.currencySymbol}>$</Text>
+            <Text style={[styles.label, { color: colors.text }]}>Monto inicial (opcional)</Text>
+            <View style={[styles.amountInputContainer, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+              <Text style={[styles.currencySymbol, { color: colors.textSecondary }]}>$</Text>
               <TextInput
-                style={styles.amountInput}
+                style={[styles.amountInput, { color: colors.text }]}
                 placeholder="0"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textTertiary}
                 value={formData.currentAmount}
                 onChangeText={(text) => handleInputChange('currentAmount', text)}
                 keyboardType="numeric"
               />
             </View>
-            <Text style={styles.helperText}>
+            <Text style={[styles.helperText, { color: colors.textSecondary }]}>
               Si ya tienes algo ahorrado para este objetivo
             </Text>
           </View>
 
           {/* Deadline Input */}
           <View style={styles.section}>
-            <Text style={styles.label}>Fecha límite (opcional)</Text>
+            <Text style={[styles.label, { color: colors.text }]}>Fecha límite (opcional)</Text>
             <TouchableOpacity
-              style={styles.datePickerButton}
+              style={[styles.datePickerButton, { borderColor: colors.border, backgroundColor: colors.surface }]}
               onPress={handleDatePickerToggle}
             >
-              <Ionicons name="calendar-outline" size={20} color="#6B7280" />
-              <Text style={[styles.datePickerText, formData.deadline && styles.datePickerTextSelected]}>
+              <Ionicons name="calendar-outline" size={20} color={colors.textSecondary} />
+              <Text style={[styles.datePickerText, { color: formData.deadline ? colors.text : colors.textTertiary }, formData.deadline && styles.datePickerTextSelected]}>
                 {formData.deadline || 'Seleccionar fecha'}
               </Text>
               {formData.deadline && (
@@ -199,29 +202,29 @@ export default function CreateGoalScreen() {
                 <Text style={styles.errorText}>{errors.deadline}</Text>
               </View>
             )}
-            <Text style={styles.helperText}>
+            <Text style={[styles.helperText, { color: colors.textSecondary }]}>
               Fecha para alcanzar tu objetivo
             </Text>
           </View>
 
           {/* Summary Card */}
           {formData.targetAmount && (
-            <View style={styles.summaryCard}>
-              <Text style={styles.summaryTitle}>Resumen</Text>
+            <View style={[styles.summaryCard, { backgroundColor: colors.surface }]}>
+              <Text style={[styles.summaryTitle, { color: colors.text }]}>Resumen</Text>
               <View style={styles.summaryRow}>
-                <Text style={styles.summaryLabel}>Objetivo:</Text>
-                <Text style={styles.summaryValue}>
+                <Text style={[styles.summaryLabel, { color: colors.textSecondary }]}>Objetivo:</Text>
+                <Text style={[styles.summaryValue, { color: colors.text }]}>
                   ${parseFloat(formData.targetAmount || '0').toLocaleString('es-CO')}
                 </Text>
               </View>
               <View style={styles.summaryRow}>
-                <Text style={styles.summaryLabel}>Inicial:</Text>
-                <Text style={styles.summaryValue}>
+                <Text style={[styles.summaryLabel, { color: colors.textSecondary }]}>Inicial:</Text>
+                <Text style={[styles.summaryValue, { color: colors.text }]}>
                   ${parseFloat(formData.currentAmount || '0').toLocaleString('es-CO')}
                 </Text>
               </View>
-              <View style={[styles.summaryRow, styles.summaryRowHighlight]}>
-                <Text style={styles.summaryLabelBold}>Por ahorrar:</Text>
+              <View style={[styles.summaryRow, styles.summaryRowHighlight, { borderTopColor: colors.border }]}>
+                <Text style={[styles.summaryLabelBold, { color: colors.text }]}>Por ahorrar:</Text>
                 <Text style={styles.summaryValueBold}>
                   $
                   {(
@@ -232,8 +235,8 @@ export default function CreateGoalScreen() {
               </View>
               {formData.deadline && (
                 <View style={styles.summaryRow}>
-                  <Text style={styles.summaryLabel}>Fecha límite:</Text>
-                  <Text style={styles.summaryValue}>{formData.deadline}</Text>
+                  <Text style={[styles.summaryLabel, { color: colors.textSecondary }]}>Fecha límite:</Text>
+                  <Text style={[styles.summaryValue, { color: colors.text }]}>{formData.deadline}</Text>
                 </View>
               )}
             </View>
@@ -242,11 +245,11 @@ export default function CreateGoalScreen() {
           {/* Action Buttons */}
           <View style={styles.actionButtons}>
             <TouchableOpacity
-              style={styles.cancelButton}
+              style={[styles.cancelButton, { borderColor: colors.border, backgroundColor: colors.surface }]}
               onPress={() => router.back()}
               disabled={loading}
             >
-              <Text style={styles.cancelButtonText}>Cancelar</Text>
+              <Text style={[styles.cancelButtonText, { color: colors.textSecondary }]}>Cancelar</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -287,7 +290,6 @@ export default function CreateGoalScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
   },
   header: {
     flexDirection: "row",
@@ -296,7 +298,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: "#fff",
+    borderBottomWidth: 1,
   },
   headerButton: {
     padding: 4,
@@ -320,21 +322,17 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#374151',
     marginBottom: 8,
   },
   required: {
     color: '#EF4444',
   },
   input: {
-    backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 15,
-    color: '#1F2937',
   },
   inputError: {
     borderColor: '#EF4444',
@@ -346,16 +344,13 @@ const styles = StyleSheet.create({
   amountInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
     borderRadius: 8,
     paddingLeft: 16,
   },
   currencySymbol: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#6B7280',
     marginRight: 8,
   },
   amountInput: {
@@ -363,14 +358,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#1F2937',
   },
   datePickerButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -379,10 +371,8 @@ const styles = StyleSheet.create({
   datePickerText: {
     flex: 1,
     fontSize: 15,
-    color: '#9CA3AF',
   },
   datePickerTextSelected: {
-    color: '#1F2937',
     fontWeight: '500',
   },
   clearDateButton: {
@@ -406,11 +396,9 @@ const styles = StyleSheet.create({
   },
   helperText: {
     fontSize: 12,
-    color: '#6B7280',
     marginTop: 4,
   },
   summaryCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     marginTop: 20,
     padding: 16,
@@ -421,7 +409,6 @@ const styles = StyleSheet.create({
   summaryTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1F2937',
     marginBottom: 12,
   },
   summaryRow: {
@@ -438,17 +425,14 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#6B7280',
   },
   summaryValue: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1F2937',
   },
   summaryLabelBold: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1F2937',
   },
   summaryValueBold: {
     fontSize: 18,
@@ -466,14 +450,11 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
     alignItems: 'center',
-    backgroundColor: '#fff',
   },
   cancelButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#6B7280',
   },
   createButton: {
     flex: 1,

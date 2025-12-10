@@ -3,6 +3,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { formatCurrency } from '@/src/utils/currency';
+import { useTheme } from '@/src/context/ThemeContext';
 
 interface GoalCardProps {
   title: string;
@@ -23,6 +24,7 @@ export function GoalCard({
   completedAt,
   onPress,
 }: GoalCardProps) {
+  const { colors } = useTheme();
   const progress = (currentAmount / targetAmount) * 100;
   const isCompleted = !!completedAt || currentAmount >= targetAmount;
   const remaining = targetAmount - currentAmount;
@@ -46,36 +48,36 @@ export function GoalCard({
   };
 
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress}>
+    <TouchableOpacity style={[styles.card, { backgroundColor: colors.surface }]} onPress={onPress}>
       {isCompleted && (
-        <View style={styles.completedBadge}>
-          <Ionicons name="checkmark-circle" size={16} color="#10B981" />
-          <Text style={styles.completedText}>Completado</Text>
+        <View style={[styles.completedBadge, { backgroundColor: colors.successLight }]}>
+          <Ionicons name="checkmark-circle" size={16} color={colors.success} />
+          <Text style={[styles.completedText, { color: colors.success }]}>Completado</Text>
         </View>
       )}
 
-      <Text style={styles.title}>{title}</Text>
+      <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
       {description && (
-        <Text style={styles.description} numberOfLines={2}>
+        <Text style={[styles.description, { color: colors.textSecondary }]} numberOfLines={2}>
           {description}
         </Text>
       )}
 
       <View style={styles.progressSection}>
         <View style={styles.progressInfo}>
-          <Text style={styles.current}>{formatCurrency(currentAmount, false)}</Text>
-          <Text style={styles.target}>/ {formatCurrency(targetAmount, false)}</Text>
+          <Text style={[styles.current, { color: colors.text }]}>{formatCurrency(currentAmount, false)}</Text>
+          <Text style={[styles.target, { color: colors.textTertiary }]}>/ {formatCurrency(targetAmount, false)}</Text>
         </View>
-        <Text style={styles.percentage}>{Math.round(progress)}%</Text>
+        <Text style={[styles.percentage, { color: isCompleted ? colors.success : colors.info }]}>{Math.round(progress)}%</Text>
       </View>
 
-      <View style={styles.progressBar}>
+      <View style={[styles.progressBar, { backgroundColor: colors.border }]}>
         <View
           style={[
             styles.progress,
             {
               width: `${Math.min(progress, 100)}%`,
-              backgroundColor: isCompleted ? '#10B981' : '#3B82F6',
+              backgroundColor: isCompleted ? colors.success : colors.info,
             },
           ]}
         />
@@ -84,16 +86,16 @@ export function GoalCard({
       <View style={styles.footer}>
         {!isCompleted && remaining > 0 && (
           <View style={styles.remainingInfo}>
-            <Text style={styles.remainingLabel}>Faltan</Text>
-            <Text style={styles.remainingAmount}>
+            <Text style={[styles.remainingLabel, { color: colors.textTertiary }]}>Faltan</Text>
+            <Text style={[styles.remainingAmount, { color: colors.text }]}>
               {formatCurrency(remaining, false)}
             </Text>
           </View>
         )}
         {deadline && !isCompleted && (
           <View style={styles.deadlineInfo}>
-            <Ionicons name="calendar-outline" size={14} color="#6B7280" />
-            <Text style={styles.deadlineText}>{formatDeadline(deadline)}</Text>
+            <Ionicons name="calendar-outline" size={14} color={colors.textSecondary} />
+            <Text style={[styles.deadlineText, { color: colors.textSecondary }]}>{formatDeadline(deadline)}</Text>
           </View>
         )}
       </View>
@@ -103,7 +105,6 @@ export function GoalCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -117,7 +118,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: '#D1FAE5',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 12,
@@ -127,17 +127,14 @@ const styles = StyleSheet.create({
   completedText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#10B981',
   },
   title: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1F2937',
     marginBottom: 4,
   },
   description: {
     fontSize: 13,
-    color: '#6B7280',
     lineHeight: 18,
     marginBottom: 12,
   },
@@ -154,21 +151,17 @@ const styles = StyleSheet.create({
   current: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#1F2937',
   },
   target: {
     fontSize: 13,
-    color: '#9CA3AF',
     marginLeft: 4,
   },
   percentage: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#3B82F6',
   },
   progressBar: {
     height: 6,
-    backgroundColor: '#E5E7EB',
     borderRadius: 3,
     overflow: 'hidden',
     marginBottom: 12,
@@ -189,12 +182,10 @@ const styles = StyleSheet.create({
   },
   remainingLabel: {
     fontSize: 11,
-    color: '#9CA3AF',
   },
   remainingAmount: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#1F2937',
   },
   deadlineInfo: {
     flexDirection: 'row',
@@ -203,6 +194,5 @@ const styles = StyleSheet.create({
   },
   deadlineText: {
     fontSize: 11,
-    color: '#6B7280',
   },
 });

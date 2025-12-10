@@ -13,6 +13,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedView } from '@/components/themed-view';
 import { useCreateCategoryViewModel } from '@/src/viewmodels/tabs/useCreateCategoryViewModel';
+import { useTheme } from '@/src/context/ThemeContext';
 
 // Colores disponibles
 const COLORS = [
@@ -41,6 +42,8 @@ export default function CreateCategoryScreen() {
     handleSave,
   } = useCreateCategoryViewModel(categoryType);
 
+  const { colors } = useTheme();
+
   const handleCancel = () => {
     if (name || displayName) {
       Alert.alert(
@@ -59,11 +62,11 @@ export default function CreateCategoryScreen() {
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <TouchableOpacity onPress={handleCancel} style={styles.headerButton}>
-          <Ionicons name="arrow-back" size={24} color="#1F2937" />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>
           Nueva {categoryType === 'income' ? 'Categoría de Ingreso' : 'Categoría de Gasto'}
         </Text>
         <View style={styles.headerButton} />
@@ -184,7 +187,6 @@ export default function CreateCategoryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
   },
   header: {
     flexDirection: 'row',
@@ -193,7 +195,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: '#fff',
+    borderBottomWidth: 1,
   },
   headerButton: {
     padding: 4,
@@ -210,7 +212,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   previewCard: {
-    backgroundColor: '#fff',
     margin: 20,
     padding: 20,
     borderRadius: 12,
@@ -261,7 +262,6 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   input: {
-    backgroundColor: '#fff',
     borderWidth: 1,
     borderColor: '#E5E7EB',
     borderRadius: 8,
@@ -311,7 +311,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
     borderWidth: 2,
     borderColor: '#E5E7EB',
   },
@@ -332,7 +331,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E5E7EB',
     alignItems: 'center',
-    backgroundColor: '#fff',
   },
   cancelButtonText: {
     fontSize: 15,

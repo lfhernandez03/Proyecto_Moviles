@@ -18,6 +18,7 @@ import { GoalService } from '@/src/services/firestore/GoalService';
 import { AuthService } from '@/src/services/auth/AuthService';
 import { Goal } from '@/src/models/Goal';
 import { formatCurrency } from '@/src/utils/currency';
+import { useTheme } from '@/src/context/ThemeContext';
 const NotificationHelper = {
   checkGoalDeadlines: async (_userId: string) => {
     // notification helper module is not available in this environment; noop to avoid compile error
@@ -26,6 +27,7 @@ const NotificationHelper = {
 };
 
 export default function GoalDetailScreen() {
+  const { colors } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [goal, setGoal] = useState<Goal | null>(null);
   const [loading, setLoading] = useState(true);
@@ -225,13 +227,13 @@ ${goal.deadline ? `📅 Fecha límite: ${new Date(goal.deadline).toLocaleDateStr
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.headerButton}>
-          <Ionicons name="close" size={28} color="#1F2937" />
+          <Ionicons name="close" size={28} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Detalle</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>Detalle</Text>
         <TouchableOpacity onPress={handleShare} style={styles.headerButton}>
-          <Ionicons name="share-outline" size={24} color="#1F2937" />
+          <Ionicons name="share-outline" size={24} color={colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -251,8 +253,8 @@ ${goal.deadline ? `📅 Fecha límite: ${new Date(goal.deadline).toLocaleDateStr
 
         {/* Title and Description */}
         <View style={styles.titleSection}>
-          <Text style={styles.title}>{goal.title}</Text>
-          <Text style={styles.description}>{goal.description}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>{goal.title}</Text>
+          <Text style={[styles.description, { color: colors.textSecondary }]}>{goal.description}</Text>
         </View>
 
         {/* Progress Section */}
@@ -483,7 +485,6 @@ ${goal.deadline ? `📅 Fecha límite: ${new Date(goal.deadline).toLocaleDateStr
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
   },
   loadingContainer: {
     flex: 1,
@@ -527,7 +528,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: '#fff',
+    borderBottomWidth: 1,
   },
   headerButton: {
     padding: 4,
@@ -548,7 +549,6 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
@@ -592,7 +592,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   progressCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 16,
@@ -653,7 +652,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   detailsCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 16,
@@ -673,7 +671,6 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 8,
-    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -701,7 +698,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   statsCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 16,
@@ -727,7 +723,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -796,7 +791,6 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: '#fff',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 24,
@@ -821,7 +815,6 @@ const styles = StyleSheet.create({
   modalAmountContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F9FAFB',
     borderWidth: 2,
     borderColor: '#3B82F6',
     borderRadius: 12,
@@ -852,7 +845,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E5E7EB',
     alignItems: 'center',
-    backgroundColor: '#fff',
   },
   modalCancelButtonText: {
     fontSize: 16,

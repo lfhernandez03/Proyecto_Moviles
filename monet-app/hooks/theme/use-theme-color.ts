@@ -1,16 +1,15 @@
 /**
- * Hook para obtener colores del tema.
- * Esta aplicación usa únicamente tema claro.
+ * Hook para obtener colores del tema (modo claro/oscuro).
  */
 
 import { Colors } from '@/constants/theme';
+import { useTheme } from '@/src/context/ThemeContext';
 
 export function useThemeColor(
-  props: { light?: string },
+  props: { light?: string; dark?: string },
   colorName: keyof typeof Colors.light 
 ) {
-  // Siempre usar tema claro
-  const theme = 'light';
+  const { theme } = useTheme();
   const colorFromProps = props[theme];
 
   if (colorFromProps) {

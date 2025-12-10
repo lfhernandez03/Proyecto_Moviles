@@ -14,8 +14,10 @@ import { ThemedView } from "@/components/themed-view";
 import { PageHeader, EmptyState } from "@/components/ui";
 import { useReportsViewModel } from "@/src/viewmodels/tabs/reports/useReportsViewModel";
 import { formatCurrency } from "@/src/utils/currency";
+import { useTheme } from "@/src/context/ThemeContext";
 
 export default function ReportsScreen() {
+  const { colors } = useTheme();
   const {
     selectedPeriod,
     reportData,
@@ -53,6 +55,7 @@ export default function ReportsScreen() {
           <TouchableOpacity
             style={[
               styles.periodButton,
+              { backgroundColor: selectedPeriod === "week" ? colors.primary : colors.surface, borderColor: colors.border },
               selectedPeriod === "week" && styles.periodButtonActive,
             ]}
             onPress={() => handlePeriodChange("week")}
@@ -60,6 +63,7 @@ export default function ReportsScreen() {
             <Text
               style={[
                 styles.periodText,
+                { color: selectedPeriod === "week" ? '#FFFFFF' : colors.text },
                 selectedPeriod === "week" && styles.periodTextActive,
               ]}
             >
@@ -69,6 +73,7 @@ export default function ReportsScreen() {
           <TouchableOpacity
             style={[
               styles.periodButton,
+              { backgroundColor: selectedPeriod === "month" ? colors.primary : colors.surface, borderColor: colors.border },
               selectedPeriod === "month" && styles.periodButtonActive,
             ]}
             onPress={() => handlePeriodChange("month")}
@@ -76,6 +81,7 @@ export default function ReportsScreen() {
             <Text
               style={[
                 styles.periodText,
+                { color: selectedPeriod === "month" ? '#FFFFFF' : colors.text },
                 selectedPeriod === "month" && styles.periodTextActive,
               ]}
             >
@@ -85,6 +91,7 @@ export default function ReportsScreen() {
           <TouchableOpacity
             style={[
               styles.periodButton,
+              { backgroundColor: selectedPeriod === "year" ? colors.primary : colors.surface, borderColor: colors.border },
               selectedPeriod === "year" && styles.periodButtonActive,
             ]}
             onPress={() => handlePeriodChange("year")}
@@ -92,6 +99,7 @@ export default function ReportsScreen() {
             <Text
               style={[
                 styles.periodText,
+                { color: selectedPeriod === "year" ? '#FFFFFF' : colors.text },
                 selectedPeriod === "year" && styles.periodTextActive,
               ]}
             >
@@ -102,8 +110,8 @@ export default function ReportsScreen() {
 
         {loading && !reportData ? (
           <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color="#10B981" />
-            <Text style={styles.loadingText}>Cargando reporte...</Text>
+            <ActivityIndicator size="large" color={colors.primary} />
+            <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Cargando reporte...</Text>
           </View>
         ) : !reportData ? (
           <EmptyState
@@ -115,23 +123,23 @@ export default function ReportsScreen() {
           <>
             {/* Financial Summary */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Resumen Financiero</Text>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Resumen Financiero</Text>
               <View style={styles.summaryCards}>
-                <View style={styles.summaryCard}>
+                <View style={[styles.summaryCard, { backgroundColor: colors.surface }]}>
                   <View
-                    style={[styles.summaryIcon, { backgroundColor: "#D1FAE5" }]}
+                    style={[styles.summaryIcon, { backgroundColor: colors.successLight }]}
                   >
-                    <Ionicons name="trending-up" size={24} color="#10B981" />
+                    <Ionicons name="trending-up" size={24} color={colors.success} />
                   </View>
-                  <Text style={styles.summaryLabel}>Flujo de Caja</Text>
+                  <Text style={[styles.summaryLabel, { color: colors.textSecondary }]}>Flujo de Caja</Text>
                   <Text
                     style={[
                       styles.summaryAmount,
                       {
                         color:
                           reportData.summary.netCashFlow >= 0
-                            ? "#10B981"
-                            : "#EF4444",
+                            ? colors.success
+                            : colors.error,
                       },
                     ]}
                   >
@@ -139,14 +147,14 @@ export default function ReportsScreen() {
                     {formatCurrency(reportData.summary.netCashFlow)}
                   </Text>
                 </View>
-                <View style={styles.summaryCard}>
+                <View style={[styles.summaryCard, { backgroundColor: colors.surface }]}>
                   <View
-                    style={[styles.summaryIcon, { backgroundColor: "#DBEAFE" }]}
+                    style={[styles.summaryIcon, { backgroundColor: colors.infoLight }]}
                   >
-                    <Ionicons name="wallet-outline" size={24} color="#3B82F6" />
+                    <Ionicons name="wallet-outline" size={24} color={colors.info} />
                   </View>
-                  <Text style={styles.summaryLabel}>Tasa de Ahorro</Text>
-                  <Text style={[styles.summaryAmount, { color: "#3B82F6" }]}>
+                  <Text style={[styles.summaryLabel, { color: colors.textSecondary }]}>Tasa de Ahorro</Text>
+                  <Text style={[styles.summaryAmount, { color: colors.info }]}>
                     {reportData.summary.savingsRate}%
                   </Text>
                 </View>
@@ -155,30 +163,30 @@ export default function ReportsScreen() {
 
             {/* Income vs Expenses Chart */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Ingresos vs Gastos</Text>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Ingresos vs Gastos</Text>
               <View style={styles.legend}>
                 <View style={styles.legendItem}>
                   <View
-                    style={[styles.legendDot, { backgroundColor: "#10B981" }]}
+                    style={[styles.legendDot, { backgroundColor: colors.success }]}
                   />
-                  <Text style={styles.legendText}>Ingresos</Text>
+                  <Text style={[styles.legendText, { color: colors.textSecondary }]}>Ingresos</Text>
                 </View>
                 <View style={styles.legendItem}>
                   <View
-                    style={[styles.legendDot, { backgroundColor: "#EF4444" }]}
+                    style={[styles.legendDot, { backgroundColor: colors.error }]}
                   />
-                  <Text style={styles.legendText}>Gastos</Text>
+                  <Text style={[styles.legendText, { color: colors.textSecondary }]}>Gastos</Text>
                 </View>
               </View>
 
-              <View style={styles.chartContainer}>
+              <View style={[styles.chartContainer, { backgroundColor: colors.surface }]}>
                 {reportData.chartData.map((data, index) => (
                   <View key={index} style={styles.chartColumn}>
                     <View style={styles.barsContainer}>
                       <View
                         style={[
                           styles.bar,
-                          styles.barIncome,
+                          { backgroundColor: colors.success },
                           {
                             height: `${(data.income / maxValue) * 100}%`,
                             minHeight: data.income > 0 ? 4 : 0,
@@ -188,7 +196,7 @@ export default function ReportsScreen() {
                       <View
                         style={[
                           styles.bar,
-                          styles.barExpense,
+                          { backgroundColor: colors.error },
                           {
                             height: `${(data.expense / maxValue) * 100}%`,
                             minHeight: data.expense > 0 ? 4 : 0,
@@ -196,23 +204,23 @@ export default function ReportsScreen() {
                         ]}
                       />
                     </View>
-                    <Text style={styles.chartLabel}>{data.label}</Text>
+                    <Text style={[styles.chartLabel, { color: colors.textSecondary }]}>{data.label}</Text>
                   </View>
                 ))}
               </View>
-              <View style={styles.chartFooter}>
-                <Text style={styles.chartFooterText}>{getAverageText()}</Text>
+              <View style={[styles.chartFooter, { backgroundColor: colors.surface }]}>
+                <Text style={[styles.chartFooterText, { color: colors.textSecondary }]}>{getAverageText()}</Text>
               </View>
             </View>
 
             {/* Expenses by Category */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Gastos por categoría</Text>
-              <View style={styles.totalCard}>
-                <Text style={styles.totalAmount}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Gastos por categoría</Text>
+              <View style={[styles.totalCard, { backgroundColor: colors.surface }]}>
+                <Text style={[styles.totalAmount, { color: colors.text }]}>
                   {formatCurrency(reportData.summary.totalExpense)}
                 </Text>
-                <Text style={styles.totalLabel}>
+                <Text style={[styles.totalLabel, { color: colors.textSecondary }]}>
                   Total gastado {getPeriodLabel(selectedPeriod).toLowerCase()}
                 </Text>
               </View>
@@ -222,16 +230,16 @@ export default function ReportsScreen() {
                   <Ionicons
                     name="pie-chart-outline"
                     size={48}
-                    color="#9CA3AF"
+                    color={colors.textTertiary}
                   />
-                  <Text style={styles.emptyCategoriesText}>
+                  <Text style={[styles.emptyCategoriesText, { color: colors.textSecondary }]}>
                     No hay gastos registrados
                   </Text>
                 </View>
               ) : (
-                <View style={styles.categoriesList}>
+                <View style={[styles.categoriesList, { backgroundColor: colors.surface }]}>
                   {reportData.categoryExpenses.map((category, index) => (
-                    <View key={index} style={styles.categoryItem}>
+                    <View key={index} style={[styles.categoryItem, { borderBottomColor: colors.border }]}>
                       <View style={styles.categoryLeft}>
                         <View
                           style={[
@@ -240,15 +248,15 @@ export default function ReportsScreen() {
                           ]}
                         ></View>
                         <View style={styles.categoryInfo}>
-                          <Text style={styles.categoryName}>
+                          <Text style={[styles.categoryName, { color: colors.text }]}>
                             {category.categoryName}
                           </Text>
-                          <Text style={styles.categoryPercentage}>
+                          <Text style={[styles.categoryPercentage, { color: colors.textSecondary }]}>
                             {category.percentage}% del total
                           </Text>
                         </View>
                       </View>
-                      <Text style={styles.categoryAmount}>
+                      <Text style={[styles.categoryAmount, { color: colors.text }]}>
                         {formatCurrency(category.amount)}
                       </Text>
                     </View>
@@ -268,7 +276,6 @@ export default function ReportsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
   },
   scrollView: {
     flex: 1,
@@ -280,7 +287,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: '#fff',
   },
   headerTitle: {
     fontSize: 24,
@@ -296,15 +302,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 16,
     gap: 8,
-    backgroundColor: "#fff",
   },
   periodButton: {
     flex: 1,
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 8,
-    backgroundColor: "#F3F4F6",
     alignItems: "center",
+    borderWidth: 1,
   },
   periodButtonActive: {
     backgroundColor: "#10B981",
@@ -312,7 +317,6 @@ const styles = StyleSheet.create({
   periodText: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#6B7280",
   },
   periodTextActive: {
     color: "#fff",
@@ -350,7 +354,6 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#1F2937",
     marginBottom: 16,
   },
   summaryCards: {
@@ -359,7 +362,6 @@ const styles = StyleSheet.create({
   },
   summaryCard: {
     flex: 1,
-    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     shadowColor: "#000",
@@ -378,13 +380,11 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 13,
-    color: "#6B7280",
     marginBottom: 4,
   },
   summaryAmount: {
     fontSize: 24,
     fontWeight: "bold",
-    color: "#10B981",
   },
   legend: {
     flexDirection: "row",
@@ -404,14 +404,12 @@ const styles = StyleSheet.create({
   },
   legendText: {
     fontSize: 14,
-    color: "#6B7280",
   },
   chartContainer: {
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "flex-end",
     height: 200,
-    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 20,
     marginBottom: 8,
@@ -430,12 +428,6 @@ const styles = StyleSheet.create({
     width: 20,
     borderRadius: 4,
   },
-  barIncome: {
-    backgroundColor: "#10B981",
-  },
-  barExpense: {
-    backgroundColor: "#EF4444",
-  },
   chartLabel: {
     fontSize: 12,
     color: "#6B7280",
@@ -452,7 +444,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   totalCard: {
-    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 20,
     alignItems: "center",
@@ -466,26 +457,21 @@ const styles = StyleSheet.create({
   totalAmount: {
     fontSize: 36,
     fontWeight: "bold",
-    color: "#1F2937",
     marginBottom: 4,
   },
   totalLabel: {
     fontSize: 14,
-    color: "#6B7280",
   },
   emptyCategories: {
     alignItems: "center",
     paddingVertical: 48,
-    backgroundColor: "#fff",
     borderRadius: 12,
   },
   emptyCategoriesText: {
     marginTop: 12,
     fontSize: 14,
-    color: "#6B7280",
   },
   categoriesList: {
-    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     shadowColor: "#000",
@@ -500,7 +486,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#F3F4F6",
   },
   categoryLeft: {
     flexDirection: "row",
@@ -524,17 +509,14 @@ const styles = StyleSheet.create({
   categoryName: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#1F2937",
     marginBottom: 2,
   },
   categoryPercentage: {
     fontSize: 12,
-    color: "#6B7280",
   },
   categoryAmount: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#1F2937",
     marginLeft: 12,
   },
   bottomSpacing: {

@@ -2,6 +2,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { formatCurrency } from '@/src/utils/currency';
+import { useTheme } from '@/src/context/ThemeContext';
 
 interface SummaryCardProps {
   title: string;
@@ -25,19 +26,21 @@ export function SummaryCard({
   stats,
   style,
 }: SummaryCardProps) {
+  const { colors } = useTheme();
+  
   return (
-    <View style={[styles.card, style]}>
+    <View style={[styles.card, { backgroundColor: colors.surface }, style]}>
       <View style={styles.header}>
-        <Text style={styles.label}>{title}</Text>
-        <Text style={styles.percentage}>{Math.round(percentage)}%</Text>
+        <Text style={[styles.label, { color: colors.textSecondary }]}>{title}</Text>
+        <Text style={[styles.percentage, { color: colors.text }]}>{Math.round(percentage)}%</Text>
       </View>
 
       <View style={styles.amounts}>
-        <Text style={styles.current}>{formatCurrency(currentAmount, false)}</Text>
-        <Text style={styles.total}>/ {formatCurrency(totalAmount, false)}</Text>
+        <Text style={[styles.current, { color: colors.text }]}>{formatCurrency(currentAmount, false)}</Text>
+        <Text style={[styles.total, { color: colors.textTertiary }]}>/ {formatCurrency(totalAmount, false)}</Text>
       </View>
 
-      <View style={styles.progressBar}>
+      <View style={[styles.progressBar, { backgroundColor: colors.border }]}>
         <View
           style={[
             styles.progress,
@@ -53,14 +56,14 @@ export function SummaryCard({
         <View style={styles.stats}>
           {stats.map((stat, index) => (
             <React.Fragment key={index}>
-              {index > 0 && <View style={styles.statDivider} />}
+              {index > 0 && <View style={[styles.statDivider, { backgroundColor: colors.border }]} />}
               <View style={styles.statItem}>
-                <Text style={styles.statValue}>
+                <Text style={[styles.statValue, { color: colors.text }]}>
                   {typeof stat.value === 'number'
                     ? stat.value.toLocaleString()
                     : stat.value}
                 </Text>
-                <Text style={styles.statLabel}>{stat.label}</Text>
+                <Text style={[styles.statLabel, { color: colors.textTertiary }]}>{stat.label}</Text>
               </View>
             </React.Fragment>
           ))}
@@ -72,7 +75,6 @@ export function SummaryCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
     borderRadius: 16,
     padding: 20,
     marginHorizontal: 20,
@@ -92,12 +94,10 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#6B7280',
   },
   percentage: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1F2937',
   },
   amounts: {
     flexDirection: 'row',
@@ -107,16 +107,13 @@ const styles = StyleSheet.create({
   current: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#1F2937',
   },
   total: {
     fontSize: 16,
-    color: '#9CA3AF',
     marginLeft: 4,
   },
   progressBar: {
     height: 8,
-    backgroundColor: '#F3F4F6',
     borderRadius: 4,
     overflow: 'hidden',
     marginBottom: 16,
@@ -136,17 +133,14 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#1F2937',
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: '#9CA3AF',
     textAlign: 'center',
   },
   statDivider: {
     width: 1,
-    backgroundColor: '#E5E7EB',
     marginHorizontal: 16,
   },
 });

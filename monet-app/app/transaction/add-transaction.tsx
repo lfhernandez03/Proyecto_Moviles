@@ -14,8 +14,10 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { ThemedView } from "@/components/themed-view";
 import { useAddTransactionViewModel } from "@/src/viewmodels/tabs/transactions/useAddTransactionViewModel";
+import { useTheme } from "@/src/context/ThemeContext";
 
 export default function AddTransactionScreen() {
+  const { colors } = useTheme();
   const {
     type,
     amount,
@@ -38,15 +40,15 @@ export default function AddTransactionScreen() {
         style={styles.keyboardView}
       >
         {/* Header */}
-        <View style={styles.header}>
+        <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
           <TouchableOpacity
             onPress={handleClose}
             style={styles.headerButton}
             disabled={loading}
           >
-            <Ionicons name="arrow-back" size={24} color="#1F2937" />
+            <Ionicons name="arrow-back" size={24} color={colors.text} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>Nueva Transacción</Text>
+          <Text style={[styles.headerTitle, { color: colors.text }]}>Nueva Transacción</Text>
           <View style={styles.headerButton} />
         </View>
         <ScrollView
@@ -58,11 +60,12 @@ export default function AddTransactionScreen() {
           <View style={styles.content}>
             {/* Tipo */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Tipo</Text>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Tipo</Text>
               <View style={styles.typeContainer}>
                 <TouchableOpacity
                   style={[
                     styles.typeButton,
+                    { backgroundColor: type === "expense" ? colors.error : colors.surface, borderColor: type === "expense" ? colors.error : colors.border },
                     type === "expense" && styles.typeButtonActiveExpense,
                   ]}
                   onPress={() => handleTypeChange("expense")}
@@ -71,11 +74,12 @@ export default function AddTransactionScreen() {
                   <Ionicons
                     name="remove-circle-outline"
                     size={24}
-                    color={type === "expense" ? "#fff" : "#6B7280"}
+                    color={type === "expense" ? "#fff" : colors.textSecondary}
                   />
                   <Text
                     style={[
                       styles.typeButtonText,
+                      { color: type === "expense" ? "#fff" : colors.text },
                       type === "expense" && styles.typeButtonTextActive,
                     ]}
                   >
@@ -85,6 +89,7 @@ export default function AddTransactionScreen() {
                 <TouchableOpacity
                   style={[
                     styles.typeButton,
+                    { backgroundColor: type === "income" ? colors.success : colors.surface, borderColor: type === "income" ? colors.success : colors.border },
                     type === "income" && styles.typeButtonActiveIncome,
                   ]}
                   onPress={() => handleTypeChange("income")}
@@ -93,11 +98,12 @@ export default function AddTransactionScreen() {
                   <Ionicons
                     name="add-circle-outline"
                     size={24}
-                    color={type === "income" ? "#fff" : "#6B7280"}
+                    color={type === "income" ? "#fff" : colors.textSecondary}
                   />
                   <Text
                     style={[
                       styles.typeButtonText,
+                      { color: type === "income" ? "#fff" : colors.text },
                       type === "income" && styles.typeButtonTextActive,
                     ]}
                   >
@@ -109,27 +115,27 @@ export default function AddTransactionScreen() {
 
             {/* Monto */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Monto</Text>
-              <View style={styles.amountContainer}>
-                <Text style={styles.amountSymbol}>$</Text>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Monto</Text>
+              <View style={[styles.amountContainer, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                <Text style={[styles.amountSymbol, { color: colors.text }]}>$</Text>
                 <TextInput
-                  style={styles.amountInput}
+                  style={[styles.amountInput, { color: colors.text }]}
                   value={amount}
                   onChangeText={handleAmountChange}
                   keyboardType="decimal-pad"
                   placeholder="0"
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor={colors.textTertiary}
                   editable={!loading}
                 />
-                <Text style={styles.currencyLabel}>COP</Text>
+                <Text style={[styles.currencyLabel, { color: colors.textSecondary }]}>COP</Text>
               </View>
             </View>
 
             {/* Descripción */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Descripción</Text>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Descripción</Text>
               <TextInput
-                style={styles.descriptionInput}
+                style={[styles.descriptionInput, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]}
                 value={description}
                 onChangeText={setDescription}
                 placeholder={
@@ -137,7 +143,7 @@ export default function AddTransactionScreen() {
                     ? "¿De dónde proviene el ingreso?"
                     : "¿En qué gastaste?"
                 }
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textTertiary}
                 multiline
                 numberOfLines={3}
                 textAlignVertical="top"
@@ -148,7 +154,7 @@ export default function AddTransactionScreen() {
             {/* Categoría - Solo mostrar si es gasto */}
             {type === "expense" && (
               <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Categoría</Text>
+                <Text style={[styles.sectionTitle, { color: colors.text }]}>Categoría</Text>
                 <View style={styles.categoriesContainer}>
                   {categories.map((category) => (
                     <TouchableOpacity
@@ -173,13 +179,13 @@ export default function AddTransactionScreen() {
 
             {/* Info adicional para ingresos */}
             {type === "income" && (
-              <View style={styles.infoBox}>
+              <View style={[styles.infoBox, { backgroundColor: colors.successLight }]}>
                 <Ionicons
                   name="information-circle-outline"
                   size={20}
-                  color="#10B981"
+                  color={colors.success}
                 />
-                <Text style={styles.infoText}>
+                <Text style={[styles.infoText, { color: colors.success }]}>
                   Los ingresos no requieren categoría. Se registrarán
                   automáticamente.
                 </Text>
@@ -190,15 +196,15 @@ export default function AddTransactionScreen() {
           {/* Action Buttons */}
           <View style={styles.actionButtons}>
             <TouchableOpacity
-              style={styles.cancelButton}
+              style={[styles.cancelButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
               onPress={handleClose}
               disabled={loading}
             >
-              <Text style={styles.cancelButtonText}>Cancelar</Text>
+              <Text style={[styles.cancelButtonText, { color: colors.text }]}>Cancelar</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[styles.createButton, loading && styles.createButtonDisabled]}
+              style={[styles.createButton, { backgroundColor: colors.primary }, loading && styles.createButtonDisabled]}
               onPress={handleSave}
               disabled={loading}
             >
@@ -223,7 +229,6 @@ export default function AddTransactionScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
   },
   keyboardView: {
     flex: 1,
@@ -238,7 +243,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: "#fff",
+    borderBottomWidth: 1,
   },
   headerButton: {
     padding: 4,
@@ -285,7 +290,6 @@ const styles = StyleSheet.create({
   typeButtonText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#6B7280",
   },
   typeButtonTextActive: {
     color: "#fff",
@@ -295,39 +299,31 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 16,
-    backgroundColor: "#fff",
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
   },
   amountSymbol: {
     fontSize: 40,
     fontWeight: "bold",
-    color: "#1F2937",
     marginRight: 8,
   },
   amountInput: {
     fontSize: 40,
     fontWeight: "bold",
-    color: "#1F2937",
     minWidth: 100,
     textAlign: "left",
   },
   currencyLabel: {
     fontSize: 18,
     fontWeight: "600",
-    color: "#6B7280",
     marginLeft: 8,
   },
   descriptionInput: {
-    backgroundColor: "#fff",
     borderWidth: 1,
-    borderColor: "#E5E7EB",
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 15,
-    color: "#1F2937",
     minHeight: 100,
     textAlignVertical: "top",
   },
@@ -363,7 +359,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "#D1FAE5",
     padding: 16,
     borderRadius: 12,
     marginTop: 8,
@@ -371,7 +366,6 @@ const styles = StyleSheet.create({
   infoText: {
     flex: 1,
     fontSize: 14,
-    color: "#047857",
     lineHeight: 20,
   },
   actionButtons: {
@@ -385,14 +379,11 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
     alignItems: "center",
-    backgroundColor: "#fff",
   },
   cancelButtonText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#6B7280",
   },
   createButton: {
     flex: 1,
@@ -401,7 +392,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#10B981",
     gap: 8,
   },
   createButtonDisabled: {

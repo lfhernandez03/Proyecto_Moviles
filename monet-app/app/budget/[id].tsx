@@ -17,8 +17,10 @@ import { CategoryService } from '@/src/services/firestore/CategoryService';
 import { AuthService } from '@/src/services/auth/AuthService';
 import { Budget } from '@/src/models/Budget';
 import { formatCurrency } from '@/src/utils/currency';
+import { useTheme } from '@/src/context/ThemeContext';
 
 export default function BudgetDetailScreen() {
+  const { colors } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [budget, setBudget] = useState<Budget | null>(null);
   const [categoryName, setCategoryName] = useState<string>('');
@@ -185,8 +187,8 @@ export default function BudgetDetailScreen() {
     return (
       <ThemedView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#10B981" />
-          <Text style={styles.loadingText}>Cargando detalles...</Text>
+          <ActivityIndicator size="large" color={colors.primary} />
+          <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Cargando detalles...</Text>
         </View>
       </ThemedView>
     );
@@ -196,8 +198,8 @@ export default function BudgetDetailScreen() {
     return (
       <ThemedView style={styles.container}>
         <View style={styles.errorContainer}>
-          <Ionicons name="alert-circle-outline" size={64} color="#EF4444" />
-          <Text style={styles.errorText}>Presupuesto no encontrado</Text>
+          <Ionicons name="alert-circle-outline" size={64} color={colors.error} />
+          <Text style={[styles.errorText, { color: colors.text }]}>Presupuesto no encontrado</Text>
           <TouchableOpacity
             style={styles.backButton}
             onPress={() => router.back()}
@@ -215,13 +217,13 @@ export default function BudgetDetailScreen() {
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.headerButton}>
-          <Ionicons name="close" size={28} color="#1F2937" />
+          <Ionicons name="close" size={28} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Detalle</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>Detalle</Text>
         <TouchableOpacity onPress={handleShare} style={styles.headerButton}>
-          <Ionicons name="share-outline" size={24} color="#1F2937" />
+          <Ionicons name="share-outline" size={24} color={colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -232,7 +234,7 @@ export default function BudgetDetailScreen() {
             style={[styles.iconContainer, { backgroundColor: categoryColor }]}
           >
           </View>
-          <Text style={styles.categoryTitle}>{categoryName}</Text>
+          <Text style={[styles.categoryTitle, { color: colors.text }]}>{categoryName}</Text>
           <View
             style={[
               styles.statusBadge,
@@ -437,7 +439,6 @@ export default function BudgetDetailScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
   },
   loadingContainer: {
     flex: 1,
@@ -481,7 +482,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
-    backgroundColor: "#fff",
+    borderBottomWidth: 1,
   },
   headerButton: {
     padding: 4,
@@ -528,7 +529,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   progressSection: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 20,
@@ -589,7 +589,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   detailsCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 20,
@@ -611,7 +610,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -630,7 +628,6 @@ const styles = StyleSheet.create({
     color: '#1F2937',
   },
   statsCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 20,
@@ -658,7 +655,6 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 12,
-    backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -677,7 +673,6 @@ const styles = StyleSheet.create({
     color: '#1F2937',
   },
   infoCard: {
-    backgroundColor: '#fff',
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 20,

@@ -3,6 +3,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { formatSignedCurrency } from '@/src/utils/currency';
+import { useTheme } from '@/src/context/ThemeContext';
 
 interface TransactionCardProps {
   id: string;
@@ -28,6 +29,8 @@ export function TransactionCard({
   onPress,
   formatRelativeDate,
 }: TransactionCardProps) {
+  const { colors } = useTheme();
+  
   const defaultFormatDate = (dateString: string): string => {
     const d = new Date(dateString);
     const today = new Date();
@@ -44,7 +47,7 @@ export function TransactionCard({
   };
 
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress}>
+    <TouchableOpacity style={[styles.card, { backgroundColor: colors.surface }]} onPress={onPress}>
       <View style={[styles.iconContainer, { backgroundColor: categoryColor + '20' }]}>
         <Ionicons
           name={type === 'income' ? 'arrow-down' : 'arrow-up'}
@@ -53,16 +56,16 @@ export function TransactionCard({
         />
       </View>
       <View style={styles.info}>
-        <Text style={styles.category}>{categoryDisplayName || category}</Text>
-        <Text style={styles.description} numberOfLines={1}>
+        <Text style={[styles.category, { color: colors.text }]}>{categoryDisplayName || category}</Text>
+        <Text style={[styles.description, { color: colors.textSecondary }]} numberOfLines={1}>
           {description}
         </Text>
       </View>
       <View style={styles.rightContent}>
-        <Text style={[styles.amount, type === 'income' ? styles.income : styles.expense]}>
+        <Text style={[styles.amount, { color: type === 'income' ? colors.success : colors.error }]}>
           {formatSignedCurrency(amount, type)}
         </Text>
-        <Text style={styles.date}>
+        <Text style={[styles.date, { color: colors.textTertiary }]}>
           {formatRelativeDate ? formatRelativeDate(date) : defaultFormatDate(date)}
         </Text>
       </View>
@@ -74,7 +77,6 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -98,12 +100,10 @@ const styles = StyleSheet.create({
   category: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1F2937',
     marginBottom: 2,
   },
   description: {
     fontSize: 14,
-    color: '#6B7280',
   },
   rightContent: {
     alignItems: 'flex-end',
@@ -113,14 +113,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 2,
   },
-  income: {
-    color: '#10B981',
-  },
-  expense: {
-    color: '#EF4444',
-  },
   date: {
     fontSize: 12,
-    color: '#9CA3AF',
   },
 });

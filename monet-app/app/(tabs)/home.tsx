@@ -12,8 +12,10 @@ import { ThemedView } from "@/components/themed-view";
 import { PageHeader, TransactionCard, EmptyState } from "@/components/ui";
 import { useHomeViewModel } from "@/src/viewmodels/tabs/useHomeViewModel";
 import { Transaction } from "@/src/models/Transaction";
+import { useTheme } from "@/src/context/ThemeContext";
 
 export default function HomeView() {
+  const { colors } = useTheme();
   const {
     transactions,
     summary,
@@ -81,7 +83,7 @@ export default function HomeView() {
         }
       >
         {/* Balance Card */}
-        <View style={styles.balanceCard}>
+        <View style={[styles.balanceCard, { backgroundColor: colors.primary }]}>
           <Text style={styles.balanceLabel}>Balance total</Text>
           <Text style={styles.balanceAmount}>
             {formatAmount(summary.balance)}
@@ -104,14 +106,14 @@ export default function HomeView() {
 
         {/* Summary Cards */}
         <View style={styles.summaryContainer}>
-          <View style={[styles.summaryCard, styles.summaryCardGreen]}>
+          <View style={[styles.summaryCard, { backgroundColor: colors.success }]}>
             <Ionicons name="calendar-outline" size={24} color="#fff" />
             <Text style={styles.summaryLabel}>Ahorro del Mes</Text>
             <Text style={styles.summaryAmount}>
               {formatAmount(summary.monthSavings)}
             </Text>
           </View>
-          <View style={[styles.summaryCard, styles.summaryCardRed]}>
+          <View style={[styles.summaryCard, { backgroundColor: colors.error }]}>
             <Ionicons name="cash-outline" size={24} color="#fff" />
             <Text style={styles.summaryLabel}>Gastos del Mes</Text>
             <Text style={styles.summaryAmount}>
@@ -122,54 +124,54 @@ export default function HomeView() {
 
         {/* Quick Actions */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Acciones Rápidas</Text>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Acciones Rápidas</Text>
           <View style={styles.quickActions}>
             <TouchableOpacity
-              style={styles.actionButton}
+              style={[styles.actionButton, { backgroundColor: colors.surface }]}
               onPress={navigateToAddIncome}
             >
-              <View style={styles.actionIcon}>
-                <Ionicons name="add" size={28} color="#10B981" />
+              <View style={[styles.actionIcon, { backgroundColor: colors.successLight }]}>
+                <Ionicons name="add" size={28} color={colors.success} />
               </View>
-              <Text style={styles.actionText}>Agregar Ingreso</Text>
+              <Text style={[styles.actionText, { color: colors.text }]}>Agregar Ingreso</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={styles.actionButton}
+              style={[styles.actionButton, { backgroundColor: colors.surface }]}
               onPress={navigateToAddExpense}
             >
-              <View style={styles.actionIcon}>
-                <Ionicons name="remove" size={28} color="#EF4444" />
+              <View style={[styles.actionIcon, { backgroundColor: colors.errorLight }]}>
+                <Ionicons name="remove" size={28} color={colors.error} />
               </View>
-              <Text style={styles.actionText}>Registrar Gasto</Text>
+              <Text style={[styles.actionText, { color: colors.text }]}>Registrar Gasto</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={styles.actionButton}
+              style={[styles.actionButton, { backgroundColor: colors.surface }]}
               onPress={navigateToBudget}
             >
-              <View style={styles.actionIcon}>
-                <Ionicons name="wallet-outline" size={24} color="#3B82F6" />
+              <View style={[styles.actionIcon, { backgroundColor: colors.infoLight }]}>
+                <Ionicons name="wallet-outline" size={24} color={colors.info} />
               </View>
-              <Text style={styles.actionText}>Presupuesto</Text>
+              <Text style={[styles.actionText, { color: colors.text }]}>Presupuesto</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={styles.actionButton}
+              style={[styles.actionButton, { backgroundColor: colors.surface }]}
               onPress={navigateToReports}
             >
-              <View style={styles.actionIcon}>
+              <View style={[styles.actionIcon, { backgroundColor: colors.warningLight }]}>
                 <Ionicons
                   name="stats-chart-outline"
                   size={24}
-                  color="#F59E0B"
+                  color={colors.warning}
                 />
               </View>
-              <Text style={styles.actionText}>Estadísticas</Text>
+              <Text style={[styles.actionText, { color: colors.text }]}>Estadísticas</Text>
             </TouchableOpacity>
           </View>
         </View>
 
         {/* Transactions List */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Transacciones Recientes</Text>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Transacciones Recientes</Text>
           {transactions.length === 0 ? (
             <EmptyState
               icon="receipt-outline"
@@ -188,7 +190,7 @@ export default function HomeView() {
                 description={transaction.description}
                 amount={transaction.amount}
                 date={transaction.date}
-                categoryColor={transaction.type === 'income' ? '#10B981' : '#EF4444'}
+                categoryColor={transaction.type === 'income' ? colors.success : colors.error}
                 onPress={() => navigateToTransactionDetail(transaction.id)}
                 formatRelativeDate={formatDate}
               />
@@ -205,35 +207,11 @@ export default function HomeView() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
   },
   scrollView: {
     flex: 1,
   },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 16,
-    backgroundColor: "#fff",
-  },
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#1F2937",
-  },
-  headerSubtitle: {
-    fontSize: 14,
-    color: "#6B7280",
-    marginTop: 2,
-  },
-  eyeButton: {
-    padding: 8,
-  },
   balanceCard: {
-    backgroundColor: "#10B981",
     borderRadius: 16,
     padding: 24,
     marginHorizontal: 20,
@@ -276,12 +254,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
   },
-  summaryCardGreen: {
-    backgroundColor: "#10B981",
-  },
-  summaryCardRed: {
-    backgroundColor: "#EF4444",
-  },
   summaryLabel: {
     color: "#fff",
     fontSize: 12,
@@ -300,7 +272,6 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#1F2937",
     marginBottom: 16,
   },
   quickActions: {
@@ -310,7 +281,6 @@ const styles = StyleSheet.create({
   },
   actionButton: {
     width: "48%",
-    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     alignItems: "center",
@@ -324,84 +294,14 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 12,
-    backgroundColor: "#F3F4F6",
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 8,
   },
   actionText: {
     fontSize: 12,
-    color: "#1F2937",
     textAlign: "center",
     fontWeight: "500",
-  },
-  transactionItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  transactionIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 12,
-  },
-  transactionEmoji: {
-    fontSize: 24,
-  },
-  transactionInfo: {
-    flex: 1,
-  },
-  transactionTitle: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#1F2937",
-    marginBottom: 2,
-  },
-  transactionSubtitle: {
-    fontSize: 13,
-    color: "#6B7280",
-    marginBottom: 2,
-  },
-  transactionDate: {
-    fontSize: 12,
-    color: "#9CA3AF",
-  },
-  transactionAmount: {
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-  amountPositive: {
-    color: "#10B981",
-  },
-  amountNegative: {
-    color: "#EF4444",
-  },
-  emptyState: {
-    alignItems: "center",
-    paddingVertical: 48,
-  },
-  emptyStateText: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#6B7280",
-    marginTop: 16,
-  },
-  emptyStateSubtext: {
-    fontSize: 14,
-    color: "#9CA3AF",
-    marginTop: 8,
-    textAlign: "center",
   },
   bottomSpacing: {
     height: 20,
